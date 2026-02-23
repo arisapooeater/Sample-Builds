@@ -11,16 +11,18 @@ def search_pokemon(name):
     response = requests.get(f"{API_URL}{name.lower()}")
     if response.status_code == 200:
         data = response.json()
-        return {
+        pokemon = {
             "name": data["name"].capitalize(),
             "id": data["id"],
             "height": data["height"],
             "weight": data["weight"],
             "types": [t["type"]["name"] for t in data["types"]]
         }
+        for key, value in pokemon.items():
+                print(f"{key}: {value}", end=", ")
     else:
         print("Pokémon not found.")
-        return None
+        return 
 
 def add_pokemon(name):
     """Add a Pokémon to the Pokédex."""
@@ -46,3 +48,5 @@ def remove_pokemon(name):
         print("Pokémon not found in your Pokédex.")
 
 #<------------------------------TEST YOUR FUNCTIONS BELOW------------------------------>
+
+
