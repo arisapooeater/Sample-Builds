@@ -4,24 +4,20 @@ import time
 import os
 
 # API Base URL for all world-wide countries
-API_URL = "https://www.apicountries.com/countries"
+API_URL = "https://restcountries.com/v3.1/name"
 
 # Dictionary to store collected Pokémon
 mycountrylist = {}
 
 def search_country(name):
     """Search for a country by name and return its details.""" # Triple quotes is a docstring - allows multiline comments!
-    response = requests.get(f"{API_URL}{name.lower()}")
+    response = requests.get(f"{API_URL}/{name.capitalize()}")
     if response.status_code == 200:
-        data = response.json()
+        data = response.json()[0]
         return {
-            "name": data["name"].capitalize(),
-            "capital": data["capital"],
+            "name": data["name"],
             "region": data["region"],
             "population": data["population"],
-            "languages": data["languages"],
-            "currencies": data["currencies"],
-            "flags": data["flags"],
         }
     
     else:

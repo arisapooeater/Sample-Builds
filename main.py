@@ -21,14 +21,17 @@ def main():
                 print(f"{key}: {value}")
         elif choice == "2":
             name = input("Enter country name to add: ")
-            #add_pokemon(name)
+            add_country(name)
         elif choice == "3":
-            #view_pokedex()
+            view_mycountrylist()
         elif choice == "4":
             name = input("Enter country name to remove: ")
-            #remove_pokemon(name)
+            remove_country(name)
         elif choice == "5":
             print("Exiting Country Viewer...")
             break
         else:
             print("Invalid choice. Please try again.")
+
+if __name__ == "__main__":
+    main()
