@@ -5,8 +5,7 @@ Description (2-3 sentences)(what project does, why it exists, and the problems i
 ## Requirements
 To run this program, you need the following dependencies:
 - 'matplotlib' for data visualisation.
-- 'requests' to make HTTP requests to the () API.
-- 'os' and 'time' for clear and cohesive UX
+- 'requests' to make HTTP requests to the country API.
 
 ## Install Dependencies
 1. Go to the top left of your VSC and click 'Terminal'
